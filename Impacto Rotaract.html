@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impacto Rotaract</title>
+  
+  <!-- =====================
+       ESTILOS GERAIS
+       ===================== -->
+  <style>
+    :root{
+      /* Paleta principal */
+      --rose:#ff5ea8;           /* rosa */
+      --magenta:#ff277d;        /* magenta */
+      --purple:#8a2be2;         /* roxo */
+      --wine:#4b1036;           /* vinho */
+      --ink:#0b0b0f;            /* preto profundo */
+      --ink-80:#0b0b0fcc;       /* preto 80% */
+
+      /* Neutros e utilitários */
+      --white:#ffffff;
+      --cloud:#f7f7fb;
+      --stone:#e9e7ef;
+      --shadow: 0 10px 30px rgba(0,0,0,.18);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      /* Tipografia */
+      --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      --font-text: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;color:var(--ink);scroll-behavior:smooth}
+    body{font-family:var(--font-text); line-height:1.6; background:var(--cloud)}
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* Gradiente assinatura */
+    .bg-signature{background: linear-gradient(135deg,var(--rose),var(--magenta) 35%, var(--purple) 65%, var(--wine) 85%, var(--ink));}
+
+    /* ===================== HEADER ===================== */
+    header.site-header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.75));
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand__logo{width:38px; height:38px; border-radius:999px; background: radial-gradient(circle at 30% 30%, var(--magenta), var(--purple)); box-shadow: var(--shadow)}
+    .brand__name{font: 800 18px/1 var(--font-display); letter-spacing:.3px}
+    .menu{display:flex; gap:18px; flex-wrap:wrap}
+    .menu a{font:600 14px/1 var(--font-text); padding:10px 12px; border-radius: 999px; transition:.2s ease}
+    .menu a:hover{background: rgba(0,0,0,.06)}
+    .cta-min{display:none}
+
+    /* ===================== HERO ===================== */
+    .hero{position:relative; isolation:isolate;}
+    .hero__media{position:relative;}
+    .hero__media::before{
+      content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55)); z-index:1
+    }
+    .hero__img{width:100%; height:min(72vh, 680px); object-fit:cover; object-position:center; filter:saturate(1.05)}
+    .hero__content{position:absolute; inset:0; z-index:2; display:grid; place-items:center; text-align:center; color:var(--white); padding:24px}
+    .hero h1{font:800 clamp(36px,6vw,64px)/1.05 var(--font-display); margin:0 0 8px}
+    .hero p{max-width: 800px; margin: 10px auto 22px; font-size:clamp(16px, 2.2vw, 18px)}
+    .btn{display:inline-block; padding:14px 22px; border-radius:999px; font-weight:700; letter-spacing:.2px; box-shadow:var(--shadow)}
+    .btn--primary{color:var(--white); background: linear-gradient(135deg, var(--magenta), var(--purple));}
+    .btn--ghost{color:var(--white); border:2px solid rgba(255,255,255,.75)}
+
+    /* ===================== SECTIONS ===================== */
+    section{padding: clamp(56px, 8vw, 96px) 0}
+    .section-title{font:800 clamp(26px,3.2vw,38px)/1.15 var(--font-display); margin:0 0 14px}
+    .section-sub{color:#4b4b57; margin:0 0 28px}
+
+    /* ===== O que é Rotaract (texto + números + fotos) ===== */
+    .grid{display:grid; gap:28px}
+    .grid--2{grid-template-columns: 1.25fr .95fr}
+    .card{
+      background:#fff; border-radius: var(--radius-xl); box-shadow: var(--shadow); padding: clamp(18px,2vw,26px)
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .chip{padding:8px 12px; border-radius:999px; font-weight:600; font-size:13px; color:#fff; background: linear-gradient(135deg, var(--purple), var(--wine))}
+
+    .kpis{display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:16px}
+    .kpi{padding:18px; border-radius: var(--radius-lg); background:linear-gradient(180deg, #fff, #fafafa); border:1px solid #efedf5; text-align:center}
+    .kpi__num{font:900 clamp(24px,3.8vw,34px)/1 var(--font-display); background: linear-gradient(90deg, var(--magenta), var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .kpi__label{font-weight:600; color:#5c5a67}
+
+    .photos{display:grid; grid-template-columns: repeat(3,1fr); gap:12px}
+    .photo{overflow:hidden; border-radius: var(--radius-lg)}
+    .photo img{aspect-ratio: 4/3; object-fit:cover; transform:scale(1.02); transition: .35s ease}
+    .photo:hover img{transform:scale(1.06)}
+
+    /* ===== O que é o Impacto ===== */
+    .note{background:linear-gradient(180deg, #fff, #fbf9ff); border:1px solid #efe7fb}
+    .bullets{display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:16px}
+    .bullet{padding:16px; background:#fff; border-radius: var(--radius-lg); border:1px solid #efedf5; font-weight:600}
+
+    /* ===== Áreas de Atuação (camadas) ===== */
+    .layers{position:relative; padding-top:10px}
+    .layer-stack{display:grid; gap:12px; margin-top:10px}
+    .layer{
+      padding: 18px 22px; color:#fff; font-weight:800; letter-spacing:.3px;
+      border-radius: 18px 18px 26px 26px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.18) inset, 0 10px 18px rgba(0,0,0,.06);
+    }
+    .layer:nth-child(1){background:linear-gradient(90deg, var(--rose), var(--magenta))}
+    .layer:nth-child(2){background:linear-gradient(90deg, #ff2f8a, #e0006f)}
+    .layer:nth-child(3){background:linear-gradient(90deg, #d9007b, #a400d9)}
+    .layer:nth-child(4){background:linear-gradient(90deg, #7a28e0, #5f1aa6)}
+    .layer:nth-child(5){background:linear-gradient(90deg, #5a2b9b, #3c0f6c)}
+    .layer:nth-child(6){background:linear-gradient(90deg, #2a153c, #1b0a29)}
+    .layer:nth-child(7){background:linear-gradient(90deg, #0f0e14, #000)}
+
+    /* ===== Projetos ===== */
+    .project-grid{display:grid; grid-template-columns: repeat(3,1fr); gap:18px}
+    .project{
+      display:flex; flex-direction:column; overflow:hidden; border-radius: var(--radius-xl); background:#fff; box-shadow:var(--shadow)
+    }
+    .project__cover{height:190px; background: linear-gradient(135deg, var(--magenta), var(--purple)); position:relative}
+    .project__cover img{width:100%; height:100%; object-fit:cover; mix-blend: multiply; opacity:.9}
+    .project__body{padding:18px}
+    .tag{display:inline-block; font-weight:700; font-size:12px; color:#fff; padding:6px 10px; border-radius:999px; background: linear-gradient(135deg, var(--magenta), var(--purple))}
+
+    /* ===== Conexões ===== */
+    .connections{display:grid; grid-template-columns: 1.1fr .9fr; gap:24px; align-items:center}
+    .envelope{
+      background:#fdf8f1; border: 2px dashed #e2d2bd; border-radius: 14px; padding:22px; position:relative; box-shadow: var(--shadow);
+      background-image: repeating-linear-gradient(45deg, rgba(255,95,136,.35) 0 10px, rgba(59,122,206,.35) 10px 20px);
+      background-size: 100% 8px; background-repeat:no-repeat; background-position: 0 0, 0 100%;
+    }
+    .envelope__inner{background:#fff; border-radius:10px; border:1px solid #edd; padding:22px}
+    .stamps{display:flex; gap:12px; margin-top:14px}
+    .stamp{width:64px; height:84px; border:1px solid #ddd; background:#fff; display:grid; place-items:center; font-weight:800; font-size:12px; text-align:center; border-radius:6px; box-shadow: inset 0 0 0 6px #fff, 0 6px 16px rgba(0,0,0,.05)}
+    .stamp--fr{background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=150&q=60'); background-size:cover; color:#fff}
+    .stamp--de{background-image: url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=150&q=60'); background-size:cover; color:#fff}
+    .stamp__label{background: rgba(0,0,0,.55); width:100%;padding:4px 6px}
+
+    /* ===== Footer ===== */
+    footer{background: linear-gradient(180deg, var(--ink), #000); color:#bfc2ce; padding:48px 0}
+    .foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+    .social a{display:inline-block; padding:8px 0; margin-right:14px; color:#fff; font-weight:700}
+
+    /* ===== Micro interações / animações ===== */
+    .fade-up{opacity:0; transform: translateY(16px); transition: .6s ease}
+    .fade-up.reveal{opacity:1; transform:none}
+
+    /* ===================== RESPONSIVIDADE ===================== */
+    @media (max-width: 1024px){
+      .grid--2{grid-template-columns:1fr}
+      .connections{grid-template-columns:1fr}
+      .project-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .cta-min{display:inline-block}
+      .kpis{grid-template-columns: repeat(2,1fr)}
+      .photos{grid-template-columns: 1fr 1fr}
+      .bullets{grid-template-columns:1fr}
+      .project-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" aria-label="Barra de navegação">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true"></div>
+        <div class="brand__name">Rotaract Guarulhos</div>
+      </div>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#rotaract">O que é o Rotaract</a>
+        <a href="#impacto">O que é o Impacto</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#conexoes">Conexões</a>
+      </nav>
+      <a class="btn btn--primary cta-min" href="#rotaract">Conheça</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="topo">
+    <div class="hero__media">
+      <!-- Imagem de referência (pode trocar pela foto oficial do clube) -->
+      <img class="hero__img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop" alt="Grupo de jovens voluntários reunidos" />
+    </div>
+    <div class="hero__content">
+      <div class="container">
+        <h1>Impacto Rotaract</h1>
+        <p>Jovens em ação para transformar cidades, conectar culturas e gerar mudanças duradouras — local e globalmente.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap">
+          <a class="btn btn--primary" href="#rotaract">O que é o Rotaract</a>
+          <a class="btn btn--ghost" href="#projetos">Ver Projetos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== O QUE É ROTARACT ===================== -->
+  <section id="rotaract">
+    <div class="container grid grid--2">
+      <div class="card fade-up">
+        <h2 class="section-title">O que é Rotaract?</h2>
+        <p>
+          Juntos, vemos um mundo onde as pessoas se unem e entram em ação para causar mudanças duradouras em suas cidades, comunidades e no mundo.
+          O Rotaract é formado por jovens entre <strong>18 e 30 anos</strong> comprometidos com desenvolvimento de liderança, habilidades profissionais e impacto social.
+        </p>
+        <div class="chips" aria-label="Áreas de foco">
+          <span class="chip">Saúde</span>
+          <span class="chip">Educação</span>
+          <span class="chip">Apoio a causas comunitárias</span>
+          <span class="chip">Meio ambiente</span>
+          <span class="chip">Desenvolvimento econômico social</span>
+        </div>
+        <div class="kpis" aria-label="Indicadores">
+          <div class="kpi" role="figure" aria-label="60 anos de existência">
+            <div class="kpi__num" data-counter="60">0</div>
+            <div class="kpi__label">anos de existência</div>
+          </div>
+          <div class="kpi" aria-label="785 clubes no Brasil">
+            <div class="kpi__num" data-counter="785">0</div>
+            <div class="kpi__label">clubes no Brasil</div>
+          </div>
+          <div class="kpi" aria-label="9 mil voluntários no Brasil">
+            <div class="kpi__num" data-counter="9000" data-format="mil">0</div>
+            <div class="kpi__label">voluntários no Brasil</div>
+          </div>
+          <div class="kpi" aria-label="6,9 milhões arrecadados e doados em projetos">
+            <div class="kpi__num" data-counter="6900000" data-format="mi">0</div>
+            <div class="kpi__label">arrecadados e doados em projetos</div>
+          </div>
+        </div>
+      </div>
+      <div class="card fade-up">
+        <div class="photos" aria-label="Galeria de fotos">
+          <figure class="photo"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop" alt="Workshop e aprendizado"/></figure>
+          <figure class="photo"><img src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514?q=80&w=800&auto=format&fit=crop" alt="Reunião colaborativa"/></figure>
+          <figure class="photo"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=800&auto=format&fit=crop" alt="Ação social ao ar livre"/></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== O QUE É O IMPACTO ===================== -->
+  <section id="impacto">
+    <div class="container">
+      <div class="card note fade-up">
+        <h2 class="section-title">O que é o Impacto?</h2>
+        <p class="section-sub">Impacto Rotaract é uma iniciativa desenvolvida para apresentar de forma visual, colaborativa e narrativa os resultados, projetos e impacto do Rotaract na sociedade.</p>
+        <div class="bullets">
+          <div class="bullet">Mostrar históricos</div>
+          <div class="bullet">Divulgar projetos reais</div>
+          <div class="bullet">Fomentar conexões entre clubes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ÁREAS DE ATUAÇÃO ===================== -->
+  <section id="areas">
+    <div class="container">
+      <h2 class="section-title">Áreas de Atuação</h2>
+      <p class="section-sub">Representação visual em camadas — do engajamento à atuação profissional — usando o degradê assinatura.</p>
+      <div class="layers">
+        <div class="layer-stack fade-up">
+          <div class="layer">Atração</div>
+          <div class="layer">Captação de recursos</div>
+          <div class="layer">Comunidades</div>
+          <div class="layer">Imagem Pública</div>
+          <div class="layer">Internacionais</div>
+          <div class="layer">Meio Ambiente</div>
+          <div class="layer">Profissionais</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJETOS ===================== -->
+  <section id="projetos" class="bg-signature" style="--blend: .85; color:#fff">
+    <div class="container">
+      <h2 class="section-title" style="color:#fff">Projetos</h2>
+      <p class="section-sub" style="color:#f3ecff">Alguns exemplos que geram impacto real e mensurável na comunidade.</p>
+
+      <div class="project-grid">
+        <article class="project fade-up">
+          <div class="project__cover">
+            <img src="https://images.unsplash.com/photo-1576765608664-c97f39a6b2f4?q=80&w=1200&auto=format&fit=crop" alt="Mutirão de saúde"/>
+          </div>
+          <div class="project__body">
+            <span class="tag">Saúde</span>
+            <h3 style="margin:10px 0 6px">Mutirão de Saúde Comunitária</h3>
+            <p style="margin:0;color:#4b4b57">Ações de prevenção, triagem e encaminhamento com profissionais voluntários.</p>
+          </div>
+        </article>
+        <article class="project fade-up">
+          <div class="project__cover">
+            <img src="https://images.unsplash.com/photo-1460518451285-97b6aa326961?q=80&w=1200&auto=format&fit=crop" alt="Mentorias"/>
+          </div>
+          <div class="project__body">
+            <span class="tag">Educação</span>
+            <h3 style="margin:10px 0 6px">Mentorias de Carreira</h3>
+            <p style="margin:0;color:#4b4b57">Desenvolvimento de habilidades profissionais e liderança para jovens.</p>
+          </div>
+        </article>
+        <article class="project fade-up">
+          <div class="project__cover">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop" alt="Ação ambiental"/>
+          </div>
+          <div class="project__body">
+            <span class="tag">Meio ambiente</span>
+            <h3 style="margin:10px 0 6px">Revitalização de Praças</h3>
+            <p style="margin:0;color:#4b4b57">Plantio, limpeza e educação ambiental em áreas públicas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONEXÕES ===================== -->
+  <section id="conexoes">
+    <div class="container connections">
+      <div class="fade-up">
+        <h2 class="section-title">Conexões</h2>
+        <p class="section-sub">Conexões nos unem a pessoas, ideias e propósitos em diferentes lugares do mundo. Compartilhamos projetos de clubes do Rotaract de fora do Brasil — inspiração que atravessa fronteiras.</p>
+        <ul>
+          <li><strong>França:</strong> ação conjunta para captação de recursos em eventos culturais.</li>
+          <li><strong>Berlin:</strong> projetos de integração com refugiados e workshops de tecnologia.</li>
+        </ul>
+      </div>
+      <div class="envelope fade-up" aria-label="Envelope de conexões internacionais">
+        <div class="envelope__inner">
+          <h3 style="margin-top:0">Postcards do Impacto</h3>
+          <p style="margin-top:6px">Cartões de projetos que inspiram a aprender, colaborar e transformar comunidades de forma global.</p>
+          <div class="stamps" aria-label="Selos">
+            <div class="stamp stamp--fr" role="img" aria-label="Selo França">
+              <div class="stamp__label">França</div>
+            </div>
+            <div class="stamp stamp--de" role="img" aria-label="Selo Berlin">
+              <div class="stamp__label">Berlin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <strong>Impacto Rotaract</strong><br/>
+        Clube de Guarulhos
+      </div>
+      <div class="social">
+        <a href="mailto:rotaractguarulhos@gmail.com">rotaractguarulhos@gmail.com</a>
+        <a href="https://instagram.com/rotaractguarulhos" target="_blank" rel="noopener">@rotaractguarulhos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JS: INTERAÇÕES ===================== -->
+  <script>
+    // Rolagem suave via CSS já está ativa; abaixo apenas melhora foco no hash
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const target = document.querySelector(id);
+        if(target){
+          e.preventDefault();
+          target.setAttribute('tabindex', '-1');
+          target.focus({preventScroll:true});
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    })
+
+    // IntersectionObserver para revelar elementos com .fade-up
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('reveal');
+          io.unobserve(entry.target);
+        }
+      })
+    }, {threshold:.2})
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el))
+
+    // Contadores animados
+    const counters = document.querySelectorAll('[data-counter]')
+    const fmtMil = n => new Intl.NumberFormat('pt-BR').format(n)
+    const fmtCompact = n => new Intl.NumberFormat('pt-BR',{notation:'compact', compactDisplay:'short'}).format(n)
+
+    const runCounter = (el)=>{
+      const end = Number(el.dataset.counter || 0)
+      const format = el.dataset.format || 'int' // 'int' | 'mil' | 'mi'
+      const duration = 1600
+      const start = performance.now()
+      const step = (now)=>{
+        const p = Math.min((now - start)/duration, 1)
+        const val = Math.floor(end * (0.2 + 0.8 * p*p))
+        let out = val
+        if(format==='mil'){ out = fmtMil(val) }
+        if(format==='mi'){ out = fmtCompact(val) }
+        el.textContent = out
+        if(p<1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+
+    const ioc = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          runCounter(entry.target)
+          ioc.unobserve(entry.target)
+        }
+      })
+    },{threshold:.65})
+    counters.forEach(el=> ioc.observe(el))
+  </script>
+</body>
+</html>
